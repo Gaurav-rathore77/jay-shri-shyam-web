@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: var(--font-sans);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-orange text-white;
+  }
+
+  *:focus-visible {
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .section-padding {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .grid-pattern {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+/* Keep scroll anchors below the sticky header, allowing for the reveal animation offset. */
+[id] {
+  scroll-margin-top: 120px;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-y, 20px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.65s ease-out both;
+}
+
+.hero-rise-pill {
+  --hero-y: 16px;
+  animation-duration: 0.5s;
+}
+
+.hero-rise-title {
+  --hero-y: 26px;
+  animation-delay: 0.1s;
+}
+
+.hero-rise-copy {
+  --hero-y: 22px;
+  animation-delay: 0.2s;
+}
+
+.hero-rise-actions {
+  --hero-y: 20px;
+  animation-delay: 0.3s;
+}
+
+.hero-fade {
+  animation: hero-fade 0.8s ease-out 0.5s both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 28px), 0);
+  transition:
+    opacity var(--reveal-duration, 0.6s) ease-out var(--reveal-delay, 0s),
+    transform var(--reveal-duration, 0.6s) ease-out var(--reveal-delay, 0s);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f7fa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8d0df;
+  border-radius: 999px;
+  border: 2px solid #f5f7fa;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f47b20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
