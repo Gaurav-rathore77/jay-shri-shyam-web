@@ -28,7 +28,7 @@ export type NavLink = {
 };
 
 export const siteConfig = {
-  name: "JAI SIYA RAM TRANSPORT SERVICE",
+  name: "JAY SHRI SHYAM TRANSPORT",
   description:
     "Trusted transport and logistics partner moving goods across India with a reliable fleet of 500+ vehicles.",
   location: "Mundka, Delhi, India",

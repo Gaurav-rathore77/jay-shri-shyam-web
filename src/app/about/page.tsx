@@ -9,7 +9,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
   title: "About Us",
   description:
-    "Learn how JAI SIYA RAM TRANSPORT SERVICE connects businesses across India with reliable transportation and customer-focused logistics.",
+    "Learn how JAY SHRI SHYAM TRANSPORT connects businesses across India with reliable transportation and customer-focused logistics.",
   path: "/about",
   keywords: ["transport company in Delhi", "logistics services in India", "all India transport service"],
 });

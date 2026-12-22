@@ -9,7 +9,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
   title: "Our Fleet",
   description:
-    "Explore the vehicle categories available with JAI SIYA RAM TRANSPORT SERVICE for transportation across India.",
+    "Explore the vehicle categories available with JAY SHRI SHYAM TRANSPORT for transportation across India.",
   path: "/fleet",
   keywords: ["truck transportation", "commercial transportation", "transport fleet India"],
 });

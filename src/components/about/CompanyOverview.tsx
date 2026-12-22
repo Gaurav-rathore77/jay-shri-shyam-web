@@ -44,7 +44,7 @@ export function CompanyOverview() {
             align="left"
             eyebrow="Company Overview"
             title={<>Built around <span className="text-orange-600">dependable movement</span></>}
-            description="JAI SIYA RAM TRANSPORT SERVICE is a transport and logistics company based in Mundka, Delhi, focused on moving goods safely and on schedule."
+            description="JAY SHRI SHYAM TRANSPORT is a transport and logistics company based in Mundka, Delhi, focused on moving goods safely and on schedule."
           />
           <p className="mt-6 text-base leading-relaxed text-slate-600">
             Our work covers goods transportation, full truck loads, shifting support and

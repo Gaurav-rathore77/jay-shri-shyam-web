@@ -11,11 +11,11 @@ export function OurApproach() {
         <AnimatedSection>
           <div className="flex h-full flex-col justify-between rounded-4xl bg-navy-gradient p-9 text-white shadow-card sm:p-11">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-orange/40 bg-orange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-orange">
+              <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold">
                 Our Approach
               </span>
               <h2 className="mt-7 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-                Clear thinking. <span className="text-orange">Careful movement.</span>
+                Clear thinking. <span className="text-gold">Careful movement.</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-white/70">
                 We keep the process straightforward — understand the requirement, plan the
@@ -26,11 +26,11 @@ export function OurApproach() {
             <div className="mt-10 border-t border-white/15 pt-7">
               <div className="flex flex-wrap gap-6 text-sm text-white/70">
                 <span className="flex items-center gap-2">
-                  <Truck size={17} className="text-orange" aria-hidden="true" />
+                  <Truck size={17} className="text-gold" aria-hidden="true" />
                   Right vehicle
                 </span>
                 <span className="flex items-center gap-2">
-                  <Route size={17} className="text-orange" aria-hidden="true" />
+                  <Route size={17} className="text-gold" aria-hidden="true" />
                   Right route
                 </span>
               </div>

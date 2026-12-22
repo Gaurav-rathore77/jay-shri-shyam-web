@@ -36,11 +36,11 @@ export function SectionHeading({
             isCentered && "justify-center",
           )}
         >
-          <span className="h-[3px] w-9 rounded-full bg-orange" aria-hidden="true" />
+          <span className={cn("h-[3px] w-9 rounded-full", light ? "bg-gold" : "bg-orange")} aria-hidden="true" />
           <span
             className={cn(
               "text-xs font-bold uppercase tracking-[0.22em]",
-              light ? "text-orange" : "text-orange-700",
+              light ? "text-gold" : "text-orange-700",
             )}
           >
             {eyebrow}

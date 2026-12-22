@@ -38,19 +38,20 @@ export function PageHero({ eyebrow, title, description, path, className, childre
         />
       ) : null}
       <span className="grid-pattern pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
-      <span className="pointer-events-none absolute -right-24 -top-36 h-[28rem] w-[28rem] rounded-full bg-orange/15 blur-3xl" aria-hidden="true" />
+      <span className="pointer-events-none absolute -right-24 -top-36 h-[28rem] w-[28rem] rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
+      <span className="absolute inset-x-0 bottom-0 h-1 bg-logo-gradient" aria-hidden="true" />
 
       <div className="container relative mx-auto px-5 sm:px-8 lg:px-12">
         <AnimatedSection className="max-w-3xl">
           <div className="mb-6 flex flex-wrap items-center gap-3 text-xs font-semibold">
-            <Link href="/" className="flex items-center gap-1.5 text-white/55 transition-colors hover:text-orange">
+            <Link href="/" className="flex items-center gap-1.5 text-white/55 transition-colors hover:text-gold">
               Home
               <ArrowRight size={13} aria-hidden="true" />
             </Link>
-            <span className="text-orange">{eyebrow}</span>
+            <span className="text-gold">{eyebrow}</span>
           </div>
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange/40 bg-orange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-orange">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold">
             {eyebrow}
           </span>
 
@@ -63,11 +64,11 @@ export function PageHero({ eyebrow, title, description, path, className, childre
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white/80">
-              <MapPin size={14} className="text-orange" aria-hidden="true" />
+              <MapPin size={14} className="text-gold" aria-hidden="true" />
               {siteConfig.coverage} Service
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white/80">
-              <Truck size={14} className="text-orange" aria-hidden="true" />
+              <Truck size={14} className="text-gold" aria-hidden="true" />
               {siteConfig.fleetSize}
             </span>
           </div>

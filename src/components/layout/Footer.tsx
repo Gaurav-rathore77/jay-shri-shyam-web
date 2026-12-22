@@ -1,4 +1,5 @@
-import { ArrowUpRight, MapPin, MessageCircle, Phone, Truck } from "lucide-react";
+import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { detailServices, navigation, siteConfig } from "@/data/site";
 import { cn, formatPhone, telLink, whatsappLink } from "@/lib/utils";
@@ -9,21 +10,28 @@ export interface FooterProps {
 
 export function Footer({ className }: FooterProps) {
   const linkClass =
-    "group inline-flex items-center gap-1.5 text-sm text-white/65 transition-colors hover:text-orange";
+    "group inline-flex items-center gap-1.5 text-sm text-white/65 transition-colors hover:text-gold";
 
   return (
     <footer className={cn("bg-navy-950 text-white", className)}>
+      <div className="h-1 w-full bg-logo-gradient" aria-hidden="true" />
       <div className="container mx-auto px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <div className="lg:pr-6">
             <Link href="/" className="inline-flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange">
-                <Truck size={23} aria-hidden="true" />
+              <span className="relative h-14 w-14 overflow-hidden rounded-2xl ring-1 ring-gold/50 shadow-lg shadow-black/20">
+                <Image
+                  src="/images/logo.jpg"
+                  alt="JAY SHRI SHYAM TRANSPORT emblem"
+                  width={56}
+                  height={56}
+                  className="h-full w-full object-cover"
+                />
               </span>
               <span className="flex flex-col leading-none">
-                <span className="font-display text-base font-extrabold tracking-tight">JAI SIYA RAM</span>
-                <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-orange">
-                  Transport Service
+                <span className="font-display text-base font-extrabold tracking-tight">JAY SHRI SHYAM</span>
+                <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+                  Transport • Mundka
                 </span>
               </span>
             </Link>
@@ -31,7 +39,7 @@ export function Footer({ className }: FooterProps) {
               {siteConfig.description} Built on reliability, safety and on-time delivery.
             </p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-white/75">
-              <MapPin size={14} className="text-orange" aria-hidden="true" />
+              <MapPin size={14} className="text-gold" aria-hidden="true" />
               {siteConfig.coverage} Service
             </div>
           </div>
@@ -80,14 +88,14 @@ export function Footer({ className }: FooterProps) {
                   rel="noopener noreferrer"
                   className={linkClass}
                 >
-                  <MapPin size={17} className="mt-0.5 shrink-0 text-orange" aria-hidden="true" />
+                  <MapPin size={17} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
                   {siteConfig.location}
                 </a>
               </li>
               {siteConfig.phones.map((phone) => (
                 <li key={phone}>
                   <a href={telLink(phone)} className={linkClass}>
-                    <Phone size={16} className="shrink-0 text-orange" aria-hidden="true" />
+                    <Phone size={16} className="shrink-0 text-gold" aria-hidden="true" />
                     +91 {formatPhone(phone)}
                   </a>
                 </li>
@@ -99,7 +107,7 @@ export function Footer({ className }: FooterProps) {
                   rel="noopener noreferrer"
                   className={linkClass}
                 >
-                  <MessageCircle size={16} className="shrink-0 text-orange" aria-hidden="true" />
+                  <MessageCircle size={16} className="shrink-0 text-gold" aria-hidden="true" />
                   Chat on WhatsApp
                 </a>
               </li>
@@ -112,7 +120,7 @@ export function Footer({ className }: FooterProps) {
         <div className="container mx-auto flex flex-col items-center justify-between gap-3 px-5 py-6 text-center text-xs text-white/60 sm:flex-row sm:px-8 sm:text-left lg:px-12">
           <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
           <p>
-            Moving with trust across India · <span className="text-orange">Mundka, Delhi</span>
+            Moving with trust across India — <span className="text-gold">Mundka, Delhi</span>
           </p>
         </div>
       </div>

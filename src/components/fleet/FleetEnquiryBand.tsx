@@ -20,7 +20,7 @@ export function FleetEnquiryBand() {
 
       <div className="container relative mx-auto px-5 sm:px-8 lg:px-12">
         <AnimatedSection className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange/40 bg-orange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-orange">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold">
             Vehicle Enquiry
           </span>
           <h2 className="mt-6 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">

@@ -18,16 +18,17 @@ export function HeroSection() {
       />
       <div className="absolute inset-0 bg-navy/70" aria-hidden="true" />
       <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/75 to-navy/25" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 h-1.5 bg-logo-gradient" aria-hidden="true" />
 
       <div className="container relative mx-auto w-full px-5 py-20 sm:px-8 lg:px-12">
         <div className="max-w-3xl">
-          <span className="hero-rise hero-rise-pill inline-flex items-center gap-2 rounded-full border border-orange/50 bg-orange/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-orange backdrop-blur-sm sm:text-xs sm:tracking-[0.2em]">
-            Jai Siya Ram Transport Service
+          <span className="hero-rise hero-rise-pill inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-gold backdrop-blur-sm sm:text-xs sm:tracking-[0.2em]">
+            Jay Shri Shyam Transport • Mundka
           </span>
 
           <h1 className="hero-rise hero-rise-title mt-7 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
             Moving Businesses Forward.{" "}
-            <span className="text-orange">Across Every Mile.</span>
+            <span className="text-gold">Across Every Mile.</span>
           </h1>
 
           <p className="hero-rise hero-rise-copy mt-7 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
@@ -46,11 +47,11 @@ export function HeroSection() {
 
           <div className="hero-fade mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-sm text-white/65">
             <span className="flex items-center gap-2">
-              <MapPin size={16} className="text-orange" aria-hidden="true" />
+              <MapPin size={16} className="text-gold" aria-hidden="true" />
               Mundka, Delhi
             </span>
             <span className="flex items-center gap-2">
-              <Truck size={16} className="text-orange" aria-hidden="true" />
+              <Truck size={16} className="text-gold" aria-hidden="true" />
               500+ Vehicles
             </span>
             <span>Serving All India</span>

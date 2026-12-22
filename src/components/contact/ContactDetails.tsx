@@ -57,7 +57,7 @@ export function ContactDetails() {
       </div>
 
       <div className="rounded-4xl bg-navy-gradient p-7 text-white shadow-card sm:p-9">
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-orange">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-gold">
           <MapPin size={21} aria-hidden="true" />
         </span>
         <h2 className="mt-5 font-display text-xl font-bold">Our Address</h2>

@@ -8,7 +8,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
   title: "Frequently Asked Questions",
   description:
-    "Answers to common questions about transportation, vehicles, shifting and enquiries with JAI SIYA RAM TRANSPORT SERVICE.",
+    "Answers to common questions about transportation, vehicles, shifting and enquiries with JAY SHRI SHYAM TRANSPORT.",
   path: "/faq",
   keywords: ["transport service FAQ", "logistics questions India"],
 });

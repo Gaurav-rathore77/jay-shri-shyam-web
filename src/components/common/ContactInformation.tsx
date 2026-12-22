@@ -19,11 +19,11 @@ export function ContactInformation({
   );
   const iconClass = cn(
     "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
-    dark ? "bg-white/10 text-orange" : "bg-orange/10 text-orange",
+    dark ? "bg-white/10 text-gold" : "bg-orange/10 text-orange",
   );
   const linkClass = cn(
     "block transition-colors",
-    dark ? "text-white hover:text-orange" : "text-navy hover:text-orange-700",
+    dark ? "text-white hover:text-gold" : "text-navy hover:text-orange-700",
   );
 
   return (

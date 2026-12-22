@@ -12,7 +12,7 @@ export function StructuredData() {
     description: siteConfig.description,
     url: `${siteUrl}/`,
     image: ogImage,
-    logo: `${siteUrl}/icon.svg`,
+    logo: `${siteUrl}/icon.png`,
     telephone: `+91${siteConfig.phones[0]}`,
     hasMap: siteConfig.mapUrl,
     address: {

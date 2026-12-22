@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
   title: "Contact Us",
   description:
-    "Contact JAI SIYA RAM TRANSPORT SERVICE in Mundka, Delhi by phone or WhatsApp, or send a transport enquiry.",
+    "Contact JAY SHRI SHYAM TRANSPORT in Mundka, Delhi by phone or WhatsApp, or send a transport enquiry.",
   path: "/contact",
   keywords: ["transport service contact Delhi", "transport quote Mundka"],
 });

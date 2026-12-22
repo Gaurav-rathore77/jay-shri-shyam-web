@@ -28,7 +28,7 @@ export function HomeServiceCard({ service, index = 0 }: HomeServiceCardProps) {
         </div>
 
         <div className="relative flex flex-1 flex-col p-7 pt-10">
-          <span className="absolute -top-7 left-6 flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-white bg-navy text-orange transition-colors duration-300 group-hover:bg-orange group-hover:text-white">
+          <span className="absolute -top-7 left-6 flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-white bg-navy text-gold transition-colors duration-300 group-hover:bg-orange group-hover:text-white">
             <Icon size={24} strokeWidth={1.8} aria-hidden="true" />
           </span>
 

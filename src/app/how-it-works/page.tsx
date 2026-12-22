@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
   title: "How It Works",
   description:
-    "Understand how JAI SIYA RAM TRANSPORT SERVICE plans and coordinates transportation from enquiry to delivery.",
+    "Understand how JAY SHRI SHYAM TRANSPORT plans and coordinates transportation from enquiry to delivery.",
   path: "/how-it-works",
   keywords: ["transport enquiry process", "how logistics transport works"],
 });

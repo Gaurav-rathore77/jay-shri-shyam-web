@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowUpRight, Menu, Truck } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -33,21 +34,28 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 w-full border-b border-white/10 bg-navy text-white transition-shadow duration-300",
+          "sticky top-0 z-40 w-full border-b border-gold/20 bg-navy text-white transition-shadow duration-300",
           scrolled && "shadow-[0_10px_35px_-15px_rgba(0,0,0,0.6)]",
         )}
       >
         <div className="container mx-auto flex h-[76px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
           <Link href="/" className="group flex shrink-0 items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange shadow-orange transition-transform duration-300 group-hover:-rotate-6">
-              <Truck size={24} strokeWidth={2} aria-hidden="true" />
+            <span className="relative h-11 w-11 overflow-hidden rounded-2xl ring-1 ring-gold/60 shadow-lg shadow-black/20 transition-transform duration-300 group-hover:-rotate-3">
+              <Image
+                src="/images/logo.jpg"
+                alt="JAY SHRI SHYAM TRANSPORT emblem"
+                width={44}
+                height={44}
+                priority
+                className="h-full w-full object-cover"
+              />
             </span>
             <span className="flex flex-col leading-none">
               <span className="font-display text-[15px] font-extrabold tracking-tight sm:text-base">
-                JAI SIYA RAM
+                JAY SHRI SHYAM
               </span>
-              <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.24em] text-orange sm:text-[11px]">
-                Transport Service
+              <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.24em] text-gold sm:text-[11px]">
+                Transport • Mundka
               </span>
             </span>
           </Link>
@@ -62,12 +70,12 @@ export function Navbar() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "relative rounded-full px-3.5 py-2.5 text-[13px] font-semibold transition-colors duration-200 xl:px-4",
-                    active ? "text-orange" : "text-white/75 hover:bg-white/5 hover:text-white",
+                    active ? "text-gold" : "text-white/75 hover:bg-white/5 hover:text-white",
                   )}
                 >
                   {link.label}
                   {active ? (
-                    <span className="absolute inset-x-4 -bottom-[3px] h-[2px] rounded-full bg-orange" aria-hidden="true" />
+                    <span className="absolute inset-x-4 -bottom-[3px] h-[2px] rounded-full bg-gold" aria-hidden="true" />
                   ) : null}
                 </Link>
               );
@@ -77,7 +85,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/contact"
-              className="hidden items-center gap-2 rounded-full bg-orange px-5 py-2.5 text-[13px] font-bold text-navy shadow-orange transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 xl:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-orange px-5 py-2.5 text-[13px] font-bold text-white shadow-orange transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 xl:inline-flex"
             >
               Get a Quote
               <ArrowUpRight size={16} aria-hidden="true" />

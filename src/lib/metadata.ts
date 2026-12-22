@@ -6,7 +6,7 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 
 export const ogImage = `${siteUrl}/og-image.jpg`;
 export const ogImageAlt =
-  "JAI SIYA RAM TRANSPORT SERVICE — moving businesses forward across every mile in India";
+  "JAY SHRI SHYAM TRANSPORT — moving businesses forward across every mile in India";
 
 type PageMetaInput = {
   title: string;

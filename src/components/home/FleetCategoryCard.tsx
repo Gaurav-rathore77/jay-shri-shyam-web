@@ -29,7 +29,7 @@ export function FleetCategoryCard({ category, index = 0 }: FleetCategoryCardProp
           <span className="absolute inset-0 bg-gradient-to-t from-navy via-navy/55 to-navy/10" aria-hidden="true" />
 
           <div className="absolute inset-x-0 bottom-0 p-6">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange text-white">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-navy">
               <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
             </span>
             <h3 className="mt-4 font-display text-lg font-bold leading-snug text-white">

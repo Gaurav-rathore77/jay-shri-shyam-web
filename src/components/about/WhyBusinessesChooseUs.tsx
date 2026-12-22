@@ -15,11 +15,11 @@ export function WhyBusinessesChooseUs() {
 
       <div className="container relative mx-auto grid gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12">
         <AnimatedSection>
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange/40 bg-orange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-orange">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold">
             Why Businesses Choose Us
           </span>
           <h2 className="mt-6 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-            A transport partner you can <span className="text-orange">rely on</span>
+            A transport partner you can <span className="text-gold">rely on</span>
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70">
             Businesses work with us because we make transport straightforward — practical
@@ -29,7 +29,7 @@ export function WhyBusinessesChooseUs() {
           <ul className="mt-9 grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {whyChooseUs.map((item) => (
               <li key={item.title} className="flex items-start gap-3 text-sm text-white/85">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange/15 text-orange">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
                   <Check size={14} strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 {item.title}

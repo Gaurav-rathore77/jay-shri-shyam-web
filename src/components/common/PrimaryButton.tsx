@@ -30,7 +30,7 @@ export function PrimaryButton({
   ariaLabel,
 }: PrimaryButtonProps) {
   const classes = cn(
-    "group inline-flex items-center justify-center gap-2.5 rounded-full bg-orange px-7 py-3.5 text-sm font-bold tracking-wide text-navy shadow-orange transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange active:translate-y-0",
+    "group inline-flex items-center justify-center gap-2.5 rounded-full bg-orange px-7 py-3.5 text-sm font-bold tracking-wide text-white shadow-orange transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange active:translate-y-0",
     fullWidth && "w-full",
     className,
   );

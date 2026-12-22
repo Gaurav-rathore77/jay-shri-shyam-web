@@ -116,17 +116,17 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f5f7fa;
+  background: #f7f4ec;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c8d0df;
+  background: #c2d5eb;
   border-radius: 999px;
-  border: 2px solid #f5f7fa;
+  border: 2px solid #f7f4ec;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #f47b20;
+  background: #d32f2f;
 }
 
 @media (prefers-reduced-motion: reduce) {

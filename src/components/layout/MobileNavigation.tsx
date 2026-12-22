@@ -2,6 +2,7 @@
 
 import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
 import { ArrowUpRight, MapPin, Phone, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -91,16 +92,32 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
             exit={{ x: "100%" }}
             transition={{ type: "tween", duration: 0.35, ease: [0.22, 1, 0.36, 1] as const }}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-              <span className="font-display text-lg font-extrabold tracking-tight text-white">
-                JAI SIYA RAM <span className="text-orange">TRANSPORT</span>
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-6 py-4">
+              <span className="flex min-w-0 items-center gap-2.5">
+                <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl ring-1 ring-gold/50">
+                  <Image
+                    src="/images/logo.jpg"
+                    alt="JAY SHRI SHYAM TRANSPORT emblem"
+                    width={36}
+                    height={36}
+                    className="h-full w-full object-cover"
+                  />
+                </span>
+                <span className="flex min-w-0 flex-col leading-tight">
+                  <span className="truncate font-display text-sm font-extrabold tracking-tight text-white">
+                    JAY SHRI SHYAM
+                  </span>
+                  <span className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.18em] text-gold">
+                    Transport • Mundka
+                  </span>
+                </span>
               </span>
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10"
               >
                 <X size={20} aria-hidden="true" />
               </button>
@@ -126,7 +143,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
                         aria-current={active ? "page" : undefined}
                         className={cn(
                           "group flex items-center justify-between rounded-xl px-4 py-2.5 text-base font-semibold transition-colors",
-                          active ? "bg-orange text-navy" : "text-white/75 hover:bg-white/10 hover:text-white",
+                          active ? "bg-orange text-white" : "text-white/75 hover:bg-white/10 hover:text-white",
                         )}
                       >
                         {link.label}
@@ -138,17 +155,17 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
               </ul>
 
               <div className="mt-6 border-t border-white/10 pt-5">
-                <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-orange">
+                <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-gold">
                   Reach Us
                 </p>
                 <div className="space-y-3 text-sm text-white/70">
                   <p className="flex items-start gap-3">
-                    <MapPin size={17} className="mt-0.5 shrink-0 text-orange" aria-hidden="true" />
+                    <MapPin size={17} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
                     {siteConfig.location}
                   </p>
                   {siteConfig.phones.map((phone) => (
                     <a key={phone} href={telLink(phone)} className="flex items-center gap-3 transition-colors hover:text-white">
-                      <Phone size={16} className="shrink-0 text-orange" aria-hidden="true" />
+                      <Phone size={16} className="shrink-0 text-gold" aria-hidden="true" />
                       +91 {formatPhone(phone)}
                     </a>
                   ))}
