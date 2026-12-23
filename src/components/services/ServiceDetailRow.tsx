@@ -2,17 +2,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import type { DetailService } from "@/data/site";
+import type { Lang } from "@/lib/i18n";
 import { cn, iconMap, imageAlt } from "@/lib/utils";
 import { AnimatedSection } from "@/components/common/AnimatedSection";
+
+const copy = {
+  en: { enquire: "Enquire About This Service" },
+  hi: { enquire: "इस सेवा के बारे में पूछताछ करें" },
+} as const;
 
 export interface ServiceDetailRowProps {
   service: DetailService;
   index: number;
+  lang?: Lang;
 }
 
-export function ServiceDetailRow({ service, index }: ServiceDetailRowProps) {
+export function ServiceDetailRow({ service, index, lang = "en" }: ServiceDetailRowProps) {
   const Icon = iconMap[service.icon];
   const reverse = index % 2 === 1;
+  const t = copy[lang];
 
   return (
     <AnimatedSection>
@@ -63,7 +71,7 @@ export function ServiceDetailRow({ service, index }: ServiceDetailRowProps) {
             href="/contact"
             className="group mt-7 inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white px-5 py-2.5 text-sm font-bold text-navy transition-all duration-300 hover:-translate-y-0.5 hover:border-orange/40 hover:text-orange-700 hover:shadow-soft"
           >
-            Enquire About This Service
+            {t.enquire}
             <ArrowRight
               size={17}
               className="transition-transform duration-300 group-hover:translate-x-1"

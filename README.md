@@ -10,6 +10,7 @@ The site presents services, fleet categories, the enquiry process and contact op
 - Tailwind CSS
 - Lucide React icons
 - Framer Motion (mobile navigation transitions) and lightweight CSS/IntersectionObserver section reveals
+- English and Hindi (Devanagari) content with `next/font` (Plus Jakarta Sans and Noto Sans Devanagari)
 - ESLint (flat config) and `tsc --noEmit` for checks
 
 ## Routes
@@ -44,7 +45,7 @@ Copy `.env.example` to `.env.local` for local overrides. On Vercel, add `NEXT_PU
 
 ```bash
 npm run dev        # Start development server
-npm run build      # Production build (prerenders all routes)
+npm run build      # Production build
 npm run start      # Serve the production build
 npm run lint       # ESLint
 npm run typecheck  # TypeScript check
@@ -54,10 +55,31 @@ npm run typecheck  # TypeScript check
 
 1. Push the project to a Git provider and import it into Vercel (framework preset: Next.js; no custom build command needed).
 2. Set `NEXT_PUBLIC_SITE_URL` to the final production origin.
-3. Deploy. The build statically prerenders all seven pages plus `sitemap.xml` and `robots.txt`.
+3. Deploy. The seven content routes are server-rendered on demand so the `lang` cookie can select English or Hindi HTML; `sitemap.xml` and `robots.txt` are static.
 4. Replace `public/og-image.jpg` if a new social preview image is needed (1200×630 recommended).
 
-Images are optimized with `next/image`: the homepage hero is self-hosted at `public/images/hero-truck.jpg`, the supplied brand logo is at `public/images/logo.jpg`, while other photographs load from `images.unsplash.com` (allow-listed in `next.config.ts`).
+Images are optimized with `next/image` and self-hosted: the supplied brand logo is at `public/images/logo.jpg`, the homepage hero is at `public/images/hero-india-highway.jpg`, and India-focused transport photographs are under `public/images/india/`. No remote image hosts are required.
+
+### Photography sources
+
+The transport photographs are sourced from Pexels (free to use under the [Pexels license](https://www.pexels.com/license/)) and optimised into `public/images/`:
+
+- Hero: Pexels photo `41304149`
+- Highway / intercity: Pexels photos `20139392`, `14166329`
+- Trucks and fleet: Pexels photos `5205123`, `20922619`, `29057942`, `29057946`, `29057947`, `29057949`, `29057952`, `29057953`, `13922927`, `38150523`, `40973748`
+- Loading and shifting: Pexels photos `40010253`, `9226958`, `39351202`
+- Warehouse and forklifts: Pexels photos `4483862`, `4487360`, `29480712`, `29491402`
+- Night transit: Pexels photo `12788115`
+
+Replace any of these files with your own licensed photographs while keeping the same filenames, or update the paths in `src/data/site.ts` and the component-level image constants.
+
+## Language and call tab
+
+- English is the default. The **Hindi / English** control in the navbar sets a `lang` cookie (`en` or `hi`) and refreshes the current route; the preference then persists across navigation and page reloads. On Hindi pages the control reads **English**.
+- `src/lib/i18n.ts` reads the cookie on the server (`getLang()`), and the root layout sets `<html lang="en-IN">` or `<html lang="hi-IN">`. Navigation, all seven pages, forms, validation messages, footer, WhatsApp button, call tab and structured data switch with the cookie.
+- Content lives in `src/data/site.ts` (English) and `src/data/site.hi.ts` (Hindi). `src/data/localized.ts` selects the right set for the current language. Keep both files in sync when content changes.
+- A fixed **GET A CALL** tab sits on the left edge and calls the primary contact, Vijay Kumar (`tel:+918285650293`). Its label is `GET A CALL` in English and `कॉल करें` in Hindi. On phones and tablets the tab is more compact and the page containers reserve a matching gutter so it does not cover content.
+- To reset the language during local testing, clear the `lang` cookie for the site (or use a private window).
 
 ## Brand assets and theme
 
@@ -69,7 +91,8 @@ Images are optimized with `next/image`: the homepage hero is self-hosted at `pub
 
 ## Content and behavior notes
 
-- Brand name and details follow the supplied logo and existing verified business content: JAY SHRI SHYAM TRANSPORT, Mundka, Delhi, India; All India service coverage; 500+ vehicles; phone numbers 9643579969, 9891897688 and 9891217787.
+- Brand name and details follow the supplied logo and existing verified business content: JAY SHRI SHYAM TRANSPORT, Mundka, Delhi, India; All India service coverage; 500+ vehicles; phone numbers 8285650293, 9643579969, 9891217787 and 9891897688. Vijay Kumar (8285650293) is the primary WhatsApp contact and is listed first for calls and WhatsApp enquiries.
 - No online payments, booking confirmations, GPS tracking, driver data, dashboards, email address or working hours are claimed.
 - No establishment year, certifications, client names, awards or per-category fleet counts are invented.
-- `src/data/site.ts` is the central source for business details, services, fleet categories, process steps and FAQ content.
+- `src/data/site.ts` (English) and `src/data/site.hi.ts` (Hindi) are the sources for business details, services, fleet categories, process steps and FAQ content.
+- The contact form remains a client-side WhatsApp handoff in both languages: it validates in the browser, prepares a prefilled WhatsApp message to the selected number (Vijay Kumar by default), and states that details are not saved on a server.

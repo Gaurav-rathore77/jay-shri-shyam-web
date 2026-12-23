@@ -27,6 +27,8 @@ export type NavLink = {
   href: string;
 };
 
+const primaryContact = { name: "Vijay Kumar", phone: "8285650293" } as const;
+
 export const siteConfig = {
   name: "JAY SHRI SHYAM TRANSPORT",
   description:
@@ -34,8 +36,14 @@ export const siteConfig = {
   location: "Mundka, Delhi, India",
   coverage: "All India",
   fleetSize: "500+ Vehicles",
-  phones: ["9643579969", "9891897688", "9891217787"],
-  whatsappNumber: "919643579969",
+  primaryContact,
+  phones: [
+    primaryContact.phone,
+    "9643579969",
+    "9891217787",
+    "9891897688",
+  ],
+  whatsappNumber: `91${primaryContact.phone}`,
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Mundka%2C%20Delhi%2C%20India",
 } as const;
 
@@ -59,8 +67,7 @@ export type HomeService = {
   icon: IconName;
 };
 
-const img = (id: string, width = 1000) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
+const img = (name: string) => `/images/india/${name}.jpg`;
 
 export const homeServices: HomeService[] = [
   {
@@ -68,7 +75,7 @@ export const homeServices: HomeService[] = [
     title: "Goods Transportation",
     description:
       "Safe, organised movement of goods of every size with careful loading and dependable delivery.",
-    image: img("1601584115197-04ecc0da31d7"),
+    image: img("india-truck-covered"),
     icon: "package",
   },
   {
@@ -76,7 +83,7 @@ export const homeServices: HomeService[] = [
     title: "Full Truck Load Services",
     description:
       "Dedicated vehicles for your consignment, with direct routing and no intermediate handling.",
-    image: img("1519003722824-194d4455a60c"),
+    image: img("india-ashok-leyland"),
     icon: "truck",
   },
   {
@@ -84,7 +91,7 @@ export const homeServices: HomeService[] = [
     title: "Packers & Movers",
     description:
       "Packing, loading and moving support that keeps your belongings protected throughout the journey.",
-    image: img("1587293852726-70cdb56c2866"),
+    image: img("india-warehouse-team"),
     icon: "boxes",
   },
   {
@@ -92,7 +99,7 @@ export const homeServices: HomeService[] = [
     title: "Commercial Shifting",
     description:
       "Planned office and business relocations, handled systematically from pickup to placement.",
-    image: img("1616401784845-180882ba9ba8"),
+    image: img("india-warehouse-forklift"),
     icon: "building",
   },
   {
@@ -100,7 +107,7 @@ export const homeServices: HomeService[] = [
     title: "Intercity Transportation",
     description:
       "Regular movement between cities across India with routes planned around your schedule.",
-    image: img("1592838064575-70ed626d3a0e"),
+    image: img("india-truck-sunset"),
     icon: "route",
   },
   {
@@ -108,7 +115,7 @@ export const homeServices: HomeService[] = [
     title: "Load & Vehicle Solutions",
     description:
       "The right vehicle and load plan for every requirement, from smaller consignments to large freight.",
-    image: img("1492168732976-2676c584c675"),
+    image: img("india-truck-fleet"),
     icon: "settings",
   },
 ];
@@ -126,58 +133,66 @@ export const fleetCategories: FleetCategory[] = [
     id: "light-commercial-vehicles",
     name: "Light Commercial Vehicles",
     description: "Nimble vehicles for local movement and lighter consignments.",
-    image: img("1616432043562-3671ea2e5242", 800),
+    image: img("india-goods-carrier"),
     icon: "truck",
   },
   {
     id: "pickup-vehicles",
     name: "Pickup Vehicles",
     description: "Quick, flexible options for smaller loads and short routes.",
-    image: img("1551830820-330a71b99659", 800),
+    image: img("india-mini-truck"),
     icon: "car",
   },
   {
     id: "medium-trucks",
     name: "Medium Commercial Trucks",
     description: "Versatile trucks suited to regional and intercity movement.",
-    image: img("1592838064575-70ed626d3a0e", 800),
+    image: img("india-truck-side"),
     icon: "boxes",
   },
   {
     id: "heavy-commercial-trucks",
     name: "Heavy Trucks",
     description: "High-capacity transport for larger, long-distance freight.",
-    image: img("1586191552932-5ac04df1d88d", 800),
+    image: img("india-truck-colorful"),
     icon: "container",
   },
   {
     id: "multi-axle-vehicles",
     name: "Multi-Axle Trucks",
     description: "Stable, heavy-duty movement for demanding cargo requirements.",
-    image: img("1576728475513-68e60fbb65ff", 800),
+    image: img("india-truck-fleet"),
     icon: "wrench",
   },
   {
     id: "specialized-vehicles",
     name: "Specialized Transport Vehicles",
     description: "Purpose-built options for loads that need extra care and planning.",
-    image: img("1501700493788-fa1a4fc9fe62", 800),
+    image: img("india-truck-mountain"),
     icon: "settings",
   },
 ];
 
-export const trustItems: Array<{ value: string; label: string; icon: IconName }> = [
+export type TrustItem = {
+  value: string;
+  label: string;
+  icon: IconName;
+};
+
+export const trustItems: TrustItem[] = [
   { value: "500+", label: "Fleet Vehicles", icon: "truck" },
   { value: "All India", label: "Coverage", icon: "globe" },
   { value: "Multiple", label: "Transport Solutions", icon: "layers" },
   { value: "Customer", label: "Focused Operations", icon: "users" },
 ];
 
-export const whyChooseUs: Array<{
+export type WhyChooseUsItem = {
   title: string;
   description: string;
   icon: IconName;
-}> = [
+};
+
+export const whyChooseUs: WhyChooseUsItem[] = [
   {
     title: "All India Transportation Network",
     description: "Connecting businesses across the country with routes that suit your delivery plans.",
@@ -225,7 +240,7 @@ export const detailServices: DetailService[] = [
     title: "Goods Transportation",
     description:
       "Everyday goods movement handled with careful loading, sensible routing and delivery coordination across India. Whether it is a regular consignment or a one-off requirement, we plan the movement around your timeline.",
-    image: img("1601584115197-04ecc0da31d7", 1200),
+    image: img("india-truck-covered"),
     icon: "package",
     benefits: ["Careful loading and unloading", "Routes planned around delivery dates", "Support across all India"],
   },
@@ -234,7 +249,7 @@ export const detailServices: DetailService[] = [
     title: "Full Truck Load Transportation",
     description:
       "A dedicated vehicle for your consignment, with direct movement from pickup to destination. Ideal for businesses that want their goods to travel without intermediate handling or mixed loads.",
-    image: img("1519003722824-194d4455a60c", 1200),
+    image: img("india-ashok-leyland"),
     icon: "truck",
     benefits: ["Dedicated vehicle for your load", "Direct pickup-to-destination movement", "Better control over scheduling"],
   },
@@ -243,7 +258,7 @@ export const detailServices: DetailService[] = [
     title: "Packers & Movers",
     description:
       "Packing, handling and transport support to help protect your belongings through every stage of a move. Our teams organise the loading sequence and coordinate arrival at the new location.",
-    image: img("1586528116311-ad8dd3c8310d", 1200),
+    image: img("india-warehouse-team"),
     icon: "boxes",
     benefits: ["Organised packing support", "Careful handling of goods", "Coordinated loading and delivery"],
   },
@@ -252,7 +267,7 @@ export const detailServices: DetailService[] = [
     title: "House Shifting",
     description:
       "Home relocation planned around your household — from loading at your doorstep to unloading at the new home. We help you choose a vehicle that fits the size of the move.",
-    image: img("1587293852726-70cdb56c2866", 1200),
+    image: img("india-loading-goods"),
     icon: "building",
     benefits: ["Vehicle matched to your move", "Careful handling of household items", "Flexible pickup scheduling"],
   },
@@ -261,7 +276,7 @@ export const detailServices: DetailService[] = [
     title: "Office Shifting",
     description:
       "Structured office moves that account for furniture, equipment and working schedules. We plan loading sequences and delivery timings to help your team get back to work sooner.",
-    image: img("1553413077-190dd305871c", 1200),
+    image: img("india-office-shifting"),
     icon: "building",
     benefits: ["Planned loading sequence", "Support for equipment and furniture", "Timings aligned to your schedule"],
   },
@@ -270,7 +285,7 @@ export const detailServices: DetailService[] = [
     title: "Commercial Shifting",
     description:
       "Business relocation and stock movement handled with an organised approach. From shop inventory to warehouse transfers, we coordinate vehicles and staffing around your operations.",
-    image: img("1616401784845-180882ba9ba8", 1200),
+    image: img("india-warehouse-forklift"),
     icon: "warehouse",
     benefits: ["Stock and equipment movement", "Coordinated vehicle planning", "Minimum disruption to operations"],
   },
@@ -279,7 +294,7 @@ export const detailServices: DetailService[] = [
     title: "Local Transportation",
     description:
       "Short-distance movement within the city and surrounding areas, with quick pickups and practical scheduling for businesses that need regular local deliveries.",
-    image: img("1592838064575-70ed626d3a0e", 1200),
+    image: img("india-truck-street"),
     icon: "route",
     benefits: ["Quick local pickups", "Flexible delivery windows", "Suitable for repeat movements"],
   },
@@ -288,7 +303,7 @@ export const detailServices: DetailService[] = [
     title: "Intercity Transportation",
     description:
       "Regular goods movement between cities across India. We plan routes, vehicle type and timings to suit the distance and the nature of your consignment.",
-    image: img("1616432043562-3671ea2e5242", 1200),
+    image: img("india-truck-sunset"),
     icon: "globe",
     benefits: ["Wide intercity connectivity", "Route and vehicle planning", "Delivery coordination at destination"],
   },
@@ -297,7 +312,7 @@ export const detailServices: DetailService[] = [
     title: "Vehicle & Load Solutions",
     description:
       "Not every shipment fits a standard plan. Tell us what you are moving and we will suggest a vehicle and load arrangement that suits the consignment, route and budget.",
-    image: img("1492168732976-2676c584c675", 1200),
+    image: img("india-truck-fleet"),
     icon: "settings",
     benefits: ["Vehicle suggested to your requirement", "Practical load planning", "Options for different shipment sizes"],
   },
@@ -318,7 +333,7 @@ export const fleetTypes: FleetType[] = [
     name: "Pickup Vehicles",
     description:
       "Compact and quick options for smaller consignments, short-distance pickups and time-sensitive local movement.",
-    image: img("1551830820-330a71b99659", 1200),
+    image: img("india-mini-truck"),
     useCases: ["Small consignments", "Local pickups", "Quick deliveries"],
     icon: "car",
   },
@@ -327,7 +342,7 @@ export const fleetTypes: FleetType[] = [
     name: "Light Commercial Vehicles",
     description:
       "Agile vehicles that work well in busy city routes and for lighter loads that need frequent movement.",
-    image: img("1616432043562-3671ea2e5242", 1200),
+    image: img("india-goods-carrier"),
     useCases: ["City routes", "Light freight", "Regular deliveries"],
     icon: "truck",
   },
@@ -336,7 +351,7 @@ export const fleetTypes: FleetType[] = [
     name: "Medium Trucks",
     description:
       "A balanced choice for regional and intercity movement, offering room for larger consignments without losing flexibility.",
-    image: img("1592838064575-70ed626d3a0e", 1200),
+    image: img("india-truck-side"),
     useCases: ["Regional movement", "Intercity freight", "Larger consignments"],
     icon: "boxes",
   },
@@ -345,7 +360,7 @@ export const fleetTypes: FleetType[] = [
     name: "Heavy Commercial Trucks",
     description:
       "Built for substantial loads and longer routes, with the strength needed for demanding transportation plans.",
-    image: img("1586191552932-5ac04df1d88d", 1200),
+    image: img("india-truck-colorful"),
     useCases: ["Long-distance freight", "Heavy loads", "Bulk movement"],
     icon: "container",
   },
@@ -354,7 +369,7 @@ export const fleetTypes: FleetType[] = [
     name: "Multi-Axle Vehicles",
     description:
       "Additional support for large or demanding consignments where stability and careful distribution matter.",
-    image: img("1576728475513-68e60fbb65ff", 1200),
+    image: img("india-truck-fleet"),
     useCases: ["Large freight", "Long haul routes", "Heavy consignments"],
     icon: "wrench",
   },
@@ -363,13 +378,19 @@ export const fleetTypes: FleetType[] = [
     name: "Specialized Vehicles",
     description:
       "Purpose-specific transport options for shipments that need extra planning, handling or a tailored vehicle arrangement.",
-    image: img("1501700493788-fa1a4fc9fe62", 1200),
+    image: img("india-truck-mountain"),
     useCases: ["Oversized cargo", "Special handling", "Tailored transport plans"],
     icon: "settings",
   },
 ];
 
-export const aboutApproach = [
+export type AboutApproachStep = {
+  title: string;
+  description: string;
+  icon: IconName;
+};
+
+export const aboutApproach: AboutApproachStep[] = [
   {
     title: "Understand the requirement",
     description:
@@ -390,29 +411,36 @@ export const aboutApproach = [
   },
 ];
 
-export const aboutCapabilities = [
+export type AboutCapability = {
+  title: string;
+  description: string;
+  image: string;
+  icon: IconName;
+};
+
+export const aboutCapabilities: AboutCapability[] = [
   {
     title: "Road freight",
     description: "Goods transportation across cities and states with vehicles matched to the load.",
-    image: img("1519003722824-194d4455a60c", 900),
+    image: img("india-truck-front"),
     icon: "truck" as IconName,
   },
   {
     title: "Warehouse & dispatch",
     description: "Organised storage and dispatch support that keeps shipments moving on schedule.",
-    image: img("1586528116311-ad8dd3c8310d", 900),
+    image: img("india-warehouse-racks"),
     icon: "warehouse" as IconName,
   },
   {
     title: "Shifting support",
     description: "Home, office and commercial relocation handled with structured planning.",
-    image: img("1587293852726-70cdb56c2866", 900),
+    image: img("india-loading-goods"),
     icon: "boxes" as IconName,
   },
   {
     title: "All India reach",
     description: "Movement planned across the country from our base in Mundka, Delhi.",
-    image: img("1601584115197-04ecc0da31d7", 900),
+    image: img("india-highway-trucks"),
     icon: "globe" as IconName,
   },
 ];
@@ -430,46 +458,51 @@ export const serviceProcess: ServiceProcessStep[] = [
     title: "Submit Your Requirement",
     description:
       "Share your pickup location, destination, material and transportation requirements with our team.",
-    image: img("1586528116311-ad8dd3c8310d", 1000),
+    image: img("india-office-shifting"),
   },
   {
     number: "02",
     title: "Vehicle Selection",
     description:
       "We discuss suitable vehicle options based on the size, nature and route of your shipment.",
-    image: img("1492168732976-2676c584c675", 1000),
+    image: img("india-truck-front"),
   },
   {
     number: "03",
     title: "Fare Discussion",
     description:
       "The applicable transportation charges are discussed with you before anything is confirmed.",
-    image: img("1592838064575-70ed626d3a0e", 1000),
+    image: img("india-truck-side"),
   },
   {
     number: "04",
     title: "Booking Confirmation",
     description:
       "Transportation details, including pickup and delivery plans, are confirmed with the customer.",
-    image: img("1587293852726-70cdb56c2866", 1000),
+    image: img("india-truck-wheels-night"),
   },
   {
     number: "05",
     title: "Pickup & Transportation",
     description:
       "The vehicle is coordinated, goods are loaded carefully and transportation begins.",
-    image: img("1601584115197-04ecc0da31d7", 1000),
+    image: img("india-loading-sacks"),
   },
   {
     number: "06",
     title: "Delivery",
     description:
       "Goods are delivered to the destination, with coordination at the receiving end.",
-    image: img("1519003722824-194d4455a60c", 1000),
+    image: img("india-truck-sunset"),
   },
 ];
 
-export const faqItems = [
+export type FAQItem = {
+  question: string;
+  answer: string;
+};
+
+export const faqItems: FAQItem[] = [
   {
     question: "Do you provide transportation across India?",
     answer:
@@ -503,7 +536,7 @@ export const faqItems = [
   {
     question: "How can I contact your team?",
     answer:
-      "You can call 9643579969, 9891897688 or 9891217787, message us on WhatsApp, or send an enquiry through the contact page. Our office is in Mundka, Delhi.",
+      "You can call 8285650293 (Vijay Kumar), 9643579969, 9891217787 or 9891897688, message us on WhatsApp, or send an enquiry through the contact page. Our office is in Mundka, Delhi.",
   },
   {
     question: "Do transportation charges depend on distance and vehicle type?",
@@ -512,7 +545,13 @@ export const faqItems = [
   },
 ];
 
-export const processSteps = [
+export type ProcessStep = {
+  number: string;
+  title: string;
+  description: string;
+};
+
+export const processSteps: ProcessStep[] = [
   {
     number: "01",
     title: "Share Your Requirement",

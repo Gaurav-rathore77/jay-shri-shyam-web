@@ -41,26 +41,33 @@ export function whatsappLinkTo(number: string, message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-const imageAltById: Record<string, string> = {
-  "1601584115197-04ecc0da31d7": "White commercial freight truck on a highway",
-  "1519003722824-194d4455a60c": "Freight truck travelling on a mountain road",
-  "1586528116311-ad8dd3c8310d": "Packages stored on shelves in a warehouse",
-  "1587293852726-70cdb56c2866": "Warehouse racks stacked with packed goods",
-  "1616401784845-180882ba9ba8": "Warehouse operations with a forklift and stored stock",
-  "1553413077-190dd305871c": "Warehouse aisle with rows of stored goods",
-  "1592838064575-70ed626d3a0e": "Box truck on an open highway",
-  "1616432043562-3671ea2e5242": "Box truck on a road at sunset",
-  "1492168732976-2676c584c675": "Aerial view of commercial trucks parked in a logistics yard",
-  "1551830820-330a71b99659": "Pickup truck on a road",
-  "1586191552932-5ac04df1d88d": "Front view of a heavy commercial truck",
-  "1576728475513-68e60fbb65ff": "Multi-axle commercial truck with trailers",
-  "1501700493788-fa1a4fc9fe62": "Heavy commercial truck hauling trailers",
+const imageAltByPath: Record<string, string> = {
+  "/images/india/india-truck-covered.jpg": "Indian truck carrying a covered load on a highway",
+  "/images/india/india-ashok-leyland.jpg": "White Indian truck with a covered load on the highway",
+  "/images/india/india-warehouse-team.jpg": "Warehouse team carrying packed boxes along a storage aisle",
+  "/images/india/india-warehouse-forklift.jpg": "Forklift moving stock inside an Indian warehouse",
+  "/images/india/india-truck-sunset.jpg": "Indian truck travelling on a highway at sunset",
+  "/images/india/india-truck-fleet.jpg": "Row of multi-axle trucks moving along an Indian highway",
+  "/images/india/india-goods-carrier.jpg": "Decorated Indian goods carrier truck parked beside a road",
+  "/images/india/india-mini-truck.jpg": "Small Indian truck on a rural road",
+  "/images/india/india-truck-side.jpg": "Indian truck carrying a covered load along a highway",
+  "/images/india/india-truck-colorful.jpg": "Colourful Indian truck travelling on a highway",
+  "/images/india/india-truck-mountain.jpg": "Decorated Indian truck on a mountain road",
+  "/images/india/india-loading-goods.jpg": "Workers loading goods onto a truck in India",
+  "/images/india/india-office-shifting.jpg": "Packed boxes ready for an office relocation",
+  "/images/india/india-truck-street.jpg": "Close-up of an Indian goods truck on a roadside",
+  "/images/india/india-truck-front.jpg": "Front view of an Indian truck moving along a highway",
+  "/images/india/india-warehouse-racks.jpg": "Warehouse racks stacked with packaged goods",
+  "/images/india/india-highway-trucks.jpg": "Trucks and cars travelling along an Indian highway",
+  "/images/india/india-truck-wheels-night.jpg": "Close-up of truck wheels at night",
+  "/images/india/india-loading-sacks.jpg": "Workers loading sacks onto a goods truck in India",
+  "/images/india/india-truck-closeup.jpg": "Decorated front of an Indian commercial truck",
+  "/images/india/india-forklift-yard.jpg": "Forklifts parked in an industrial yard",
 };
 
-/** Descriptive alt text derived from the source photograph. */
+/** Descriptive alt text derived from the local photograph path. */
 export function imageAlt(url: string): string {
-  const id = url.match(/photo-([0-9a-z-]+)/)?.[1] ?? "";
-  return imageAltById[id] ?? "Commercial transportation and logistics operations";
+  return imageAltByPath[url] ?? "Commercial transportation and logistics operations in India";
 }
 
 /** Display phone numbers in a readable Indian format. */

@@ -1,13 +1,36 @@
 import Image from "next/image";
 import { cn, imageAlt } from "@/lib/utils";
+import type { Lang } from "@/lib/i18n";
 import { AnimatedSection } from "@/components/common/AnimatedSection";
-import { serviceProcess } from "@/data/site";
+import { getSiteContent } from "@/data/localized";
 
-export function ProcessTimeline() {
+const copy = {
+  en: {
+    srOnly: "Six-step transportation process",
+    stepLabel: "Step",
+    disclaimer:
+      "This page explains how we coordinate a transport requirement. It is not an online booking system — to begin, please share your details with our team.",
+  },
+  hi: {
+    srOnly: "छह चरणों की ट्रांसपोर्ट प्रक्रिया",
+    stepLabel: "चरण",
+    disclaimer:
+      "यह पृष्ठ बताता है कि हम एक ट्रांसपोर्ट आवश्यकता का समन्वय कैसे करते हैं। यह ऑनलाइन बुकिंग सिस्टम नहीं है — शुरू करने के लिए कृपया अपनी जानकारी हमारी टीम के साथ साझा करें।",
+  },
+} as const;
+
+export interface ProcessTimelineProps {
+  lang: Lang;
+}
+
+export function ProcessTimeline({ lang }: ProcessTimelineProps) {
+  const t = copy[lang];
+  const { serviceProcess } = getSiteContent(lang);
+
   return (
     <section className="section-padding bg-white">
       <div className="container mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
-        <h2 className="sr-only">Six-step transportation process</h2>
+        <h2 className="sr-only">{t.srOnly}</h2>
         <div className="relative">
           <span
             className="absolute left-5 top-2 h-[calc(100%-1rem)] w-px bg-navy/10 lg:left-1/2 lg:top-4 lg:h-[calc(100%-2rem)] lg:-translate-x-1/2"
@@ -32,7 +55,7 @@ export function ProcessTimeline() {
                     <div className={cn(odd ? "lg:order-2" : "lg:order-1")}>
                       <article className="rounded-3xl border border-navy/10 bg-white p-7 shadow-soft transition-shadow duration-300 hover:shadow-card sm:p-9">
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-700">
-                          Step {step.number}
+                          {t.stepLabel} {step.number}
                         </p>
                         <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
                           {step.title}
@@ -67,8 +90,7 @@ export function ProcessTimeline() {
 
         <AnimatedSection className="mt-14">
           <p className="mx-auto max-w-2xl text-center text-sm leading-relaxed text-slate-600">
-            This page explains how we coordinate a transport requirement. It is not an
-            online booking system — to begin, please share your details with our team.
+            {t.disclaimer}
           </p>
         </AnimatedSection>
       </div>

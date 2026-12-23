@@ -1,10 +1,14 @@
-import { faqItems } from "@/data/site";
+import type { FAQItem } from "@/data/site";
 
-export function FAQStructuredData() {
+export interface FAQStructuredDataProps {
+  items: FAQItem[];
+}
+
+export function FAQStructuredData({ items }: FAQStructuredDataProps) {
   const data = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqItems.map((item) => ({
+    mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: {

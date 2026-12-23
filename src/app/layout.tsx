@@ -1,17 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { StructuredData } from "@/components/common/StructuredData";
 import { WhatsAppFloatingButton } from "@/components/common/WhatsAppFloatingButton";
 import { Footer } from "@/components/layout/Footer";
+import { GetCallTab } from "@/components/layout/GetCallTab";
 import { Navbar } from "@/components/layout/Navbar";
+import { getSiteContent } from "@/data/localized";
 import { siteConfig } from "@/data/site";
+import { getLang, htmlLang } from "@/lib/i18n";
 import { ogImage, ogImageAlt, siteUrl } from "@/lib/metadata";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const devanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  variable: "--font-devanagari",
   display: "swap",
 });
 
@@ -58,26 +67,31 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const lang = await getLang();
+  const { navigation } = getSiteContent(lang);
+  const skipLabel = lang === "hi" ? "मुख्य सामग्री पर जाएं" : "Skip to content";
+
   return (
-    <html lang="en-IN" className={jakarta.variable}>
+    <html lang={htmlLang(lang)} className={`${jakarta.variable} ${devanagari.variable}`}>
       <body className="font-sans">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-orange focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white focus:shadow-lift"
         >
-          Skip to content
+          {skipLabel}
         </a>
         <noscript>
           <style>{`.reveal{opacity:1 !important;transform:none !important;}`}</style>
         </noscript>
-        <StructuredData />
-        <Navbar />
+        <StructuredData lang={lang} />
+        <Navbar lang={lang} navigation={navigation} />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
-        <Footer />
-        <WhatsAppFloatingButton />
+        <Footer lang={lang} />
+        <WhatsAppFloatingButton lang={lang} />
+        <GetCallTab lang={lang} />
       </body>
     </html>
   );

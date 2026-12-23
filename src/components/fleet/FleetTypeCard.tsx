@@ -2,16 +2,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import type { FleetType } from "@/data/site";
+import type { Lang } from "@/lib/i18n";
 import { iconMap, imageAlt } from "@/lib/utils";
 import { AnimatedSection } from "@/components/common/AnimatedSection";
+
+const copy = {
+  en: {
+    vehicle: "Vehicle",
+    useCases: "Typical use cases",
+    enquiry: "Request Vehicle Enquiry",
+  },
+  hi: {
+    vehicle: "वाहन",
+    useCases: "आम उपयोग",
+    enquiry: "वाहन के लिए पूछताछ करें",
+  },
+} as const;
 
 export interface FleetTypeCardProps {
   vehicle: FleetType;
   index: number;
+  lang?: Lang;
 }
 
-export function FleetTypeCard({ vehicle, index }: FleetTypeCardProps) {
+export function FleetTypeCard({ vehicle, index, lang = "en" }: FleetTypeCardProps) {
   const Icon = iconMap[vehicle.icon];
+  const t = copy[lang];
 
   return (
     <AnimatedSection delay={(index % 2) * 0.08} className="h-full">
@@ -32,7 +48,7 @@ export function FleetTypeCard({ vehicle, index }: FleetTypeCardProps) {
             <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
           </span>
           <span className="absolute bottom-5 left-5 font-display text-xs font-extrabold uppercase tracking-[0.2em] text-white/80">
-            Vehicle 0{index + 1}
+            {t.vehicle} 0{index + 1}
           </span>
         </div>
 
@@ -44,7 +60,7 @@ export function FleetTypeCard({ vehicle, index }: FleetTypeCardProps) {
 
           <div className="mt-6 border-t border-navy/10 pt-5">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-700">
-              Typical use cases
+              {t.useCases}
             </p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {vehicle.useCases.map((useCase) => (
@@ -63,7 +79,7 @@ export function FleetTypeCard({ vehicle, index }: FleetTypeCardProps) {
             href="/contact"
             className="group/link mt-7 inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white px-5 py-2.5 text-sm font-bold text-navy transition-all duration-300 hover:-translate-y-0.5 hover:border-orange/40 hover:text-orange-700 hover:shadow-soft"
           >
-            Request Vehicle Enquiry
+            {t.enquiry}
             <ArrowRight
               size={17}
               className="transition-transform duration-300 group-hover/link:translate-x-1"

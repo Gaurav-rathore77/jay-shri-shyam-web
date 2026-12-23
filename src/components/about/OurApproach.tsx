@@ -1,10 +1,41 @@
 import { ArrowRight, Route, Truck } from "lucide-react";
 import { AnimatedSection } from "@/components/common/AnimatedSection";
 import { PrimaryButton } from "@/components/common/PrimaryButton";
-import { aboutApproach } from "@/data/site";
+import { getSiteContent } from "@/data/localized";
+import type { Lang } from "@/lib/i18n";
 import { iconMap } from "@/lib/utils";
 
-export function OurApproach() {
+const copy = {
+  en: {
+    badge: "Our Approach",
+    titleLead: "Clear thinking.",
+    titleAccent: "Careful movement.",
+    description:
+      "We keep the process straightforward — understand the requirement, plan the right movement and stay connected until delivery.",
+    chipVehicle: "Right vehicle",
+    chipRoute: "Right route",
+    cta: "Talk to Our Team",
+  },
+  hi: {
+    badge: "हमारा तरीका",
+    titleLead: "स्पष्ट सोच।",
+    titleAccent: "सावधानी से आवागमन।",
+    description:
+      "हम प्रक्रिया सरल रखते हैं — आवश्यकता को समझना, सही आवागमन की योजना बनाना और डिलीवरी तक संपर्क में रहना।",
+    chipVehicle: "सही वाहन",
+    chipRoute: "सही रूट",
+    cta: "हमारी टीम से बात करें",
+  },
+} as const;
+
+export interface OurApproachProps {
+  lang: Lang;
+}
+
+export function OurApproach({ lang }: OurApproachProps) {
+  const t = copy[lang];
+  const { aboutApproach } = getSiteContent(lang);
+
   return (
     <section className="section-padding bg-white">
       <div className="container mx-auto grid gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-stretch lg:gap-14 lg:px-12">
@@ -12,14 +43,13 @@ export function OurApproach() {
           <div className="flex h-full flex-col justify-between rounded-4xl bg-navy-gradient p-9 text-white shadow-card sm:p-11">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold">
-                Our Approach
+                {t.badge}
               </span>
               <h2 className="mt-7 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-                Clear thinking. <span className="text-gold">Careful movement.</span>
+                {t.titleLead} <span className="text-gold">{t.titleAccent}</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-white/70">
-                We keep the process straightforward — understand the requirement, plan the
-                right movement and stay connected until delivery.
+                {t.description}
               </p>
             </div>
 
@@ -27,11 +57,11 @@ export function OurApproach() {
               <div className="flex flex-wrap gap-6 text-sm text-white/70">
                 <span className="flex items-center gap-2">
                   <Truck size={17} className="text-gold" aria-hidden="true" />
-                  Right vehicle
+                  {t.chipVehicle}
                 </span>
                 <span className="flex items-center gap-2">
                   <Route size={17} className="text-gold" aria-hidden="true" />
-                  Right route
+                  {t.chipRoute}
                 </span>
               </div>
               <div className="mt-6">
@@ -39,7 +69,7 @@ export function OurApproach() {
                   href="/contact"
                   icon={<ArrowRight size={18} aria-hidden="true" />}
                 >
-                  Talk to Our Team
+                  {t.cta}
                 </PrimaryButton>
               </div>
             </div>

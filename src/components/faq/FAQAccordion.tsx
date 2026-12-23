@@ -3,15 +3,19 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { AnimatedSection } from "@/components/common/AnimatedSection";
-import { faqItems } from "@/data/site";
+import type { FAQItem } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-export function FAQAccordion() {
+export interface FAQAccordionProps {
+  items: FAQItem[];
+}
+
+export function FAQAccordion({ items }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <div className="space-y-4">
-      {faqItems.map((item, index) => {
+      {items.map((item, index) => {
         const open = openIndex === index;
         return (
           <AnimatedSection key={item.question} delay={(index % 4) * 0.05}>

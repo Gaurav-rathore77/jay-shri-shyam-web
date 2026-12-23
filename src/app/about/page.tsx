@@ -4,6 +4,7 @@ import { OurApproach } from "@/components/about/OurApproach";
 import { WhyBusinessesChooseUs } from "@/components/about/WhyBusinessesChooseUs";
 import { CTASection } from "@/components/common/CTASection";
 import { PageHero } from "@/components/common/PageHero";
+import { getLang } from "@/lib/i18n";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
@@ -14,22 +15,48 @@ export const metadata = createMetadata({
   keywords: ["transport company in Delhi", "logistics services in India", "all India transport service"],
 });
 
-export default function AboutPage() {
+const copy = {
+  en: {
+    eyebrow: "About Us",
+    title: "Connecting India Through Reliable Transportation",
+    description:
+      "From our base in Mundka, Delhi, we move goods across the country with a 500+ vehicle fleet, practical planning and a customer-focused approach.",
+    ctaTitle: "Let's plan your next movement.",
+    ctaDescription:
+      "Share your transportation requirement and we will put together a practical plan with the right vehicle and route.",
+  },
+  hi: {
+    eyebrow: "हमारे बारे में",
+    title: "भरोसेमंद ट्रांसपोर्ट के साथ पूरे भारत को जोड़ना",
+    description:
+      "मुंडका, दिल्ली स्थित अपने बेस से हम 500+ वाहनों के फ्लीट, व्यावहारिक योजना और ग्राहक-केंद्रित तरीके के साथ देशभर में सामान पहुंचाते हैं।",
+    ctaTitle: "आइए आपके अगले शिपमेंट की योजना बनाएं।",
+    ctaDescription:
+      "अपनी ट्रांसपोर्ट आवश्यकता साझा करें और हम सही वाहन और रूट के साथ एक व्यावहारिक योजना तैयार करेंगे।",
+  },
+} as const;
+
+export default async function AboutPage() {
+  const lang = await getLang();
+  const t = copy[lang];
+
   return (
     <>
       <PageHero
-        eyebrow="About Us"
+        lang={lang}
+        eyebrow={t.eyebrow}
         path="/about"
-        title="Connecting India Through Reliable Transportation"
-        description="From our base in Mundka, Delhi, we move goods across the country with a 500+ vehicle fleet, practical planning and a customer-focused approach."
+        title={t.title}
+        description={t.description}
       />
-      <CompanyOverview />
-      <OurApproach />
-      <Capabilities />
-      <WhyBusinessesChooseUs />
+      <CompanyOverview lang={lang} />
+      <OurApproach lang={lang} />
+      <Capabilities lang={lang} />
+      <WhyBusinessesChooseUs lang={lang} />
       <CTASection
-        title="Let's plan your next movement."
-        description="Share your transportation requirement and we will put together a practical plan with the right vehicle and route."
+        lang={lang}
+        title={t.ctaTitle}
+        description={t.ctaDescription}
       />
     </>
   );

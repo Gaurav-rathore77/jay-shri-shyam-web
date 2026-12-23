@@ -6,6 +6,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
+import { getLang } from "@/lib/i18n";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
@@ -23,17 +24,19 @@ export const metadata = createMetadata({
   ],
 });
 
-export default function HomePage() {
+export default async function HomePage() {
+  const lang = await getLang();
+
   return (
     <>
-      <HeroSection />
-      <TrustStrip />
-      <AboutIntro />
-      <ServicesSection />
-      <FleetShowcase />
-      <WhyChooseUs />
-      <HowItWorks />
-      <HomeCTA />
+      <HeroSection lang={lang} />
+      <TrustStrip lang={lang} />
+      <AboutIntro lang={lang} />
+      <ServicesSection lang={lang} />
+      <FleetShowcase lang={lang} />
+      <WhyChooseUs lang={lang} />
+      <HowItWorks lang={lang} />
+      <HomeCTA lang={lang} />
     </>
   );
 }

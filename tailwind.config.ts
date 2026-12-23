@@ -69,8 +69,19 @@ const config: Config = {
         cream: "#F7F4EC",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
+        sans: [
+          "var(--font-sans)",
+          "var(--font-devanagari)",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
+        display: [
+          "var(--font-display)",
+          "var(--font-sans)",
+          "var(--font-devanagari)",
+          "sans-serif",
+        ],
       },
       boxShadow: {
         soft: "0 10px 40px -12px rgba(23, 58, 107, 0.12)",

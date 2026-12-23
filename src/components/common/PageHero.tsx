@@ -1,12 +1,25 @@
 import { ArrowRight, MapPin, Truck } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { siteConfig } from "@/data/site";
+import { getSiteText } from "@/data/localized";
+import type { Lang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 import { AnimatedSection } from "./AnimatedSection";
 
+const copy = {
+  en: {
+    home: "Home",
+    coverageSuffix: "Service",
+  },
+  hi: {
+    home: "होम",
+    coverageSuffix: "सेवा",
+  },
+} as const;
+
 export interface PageHeroProps {
+  lang: Lang;
   eyebrow: string;
   title: string;
   description: string;
@@ -15,13 +28,15 @@ export interface PageHeroProps {
   children?: ReactNode;
 }
 
-export function PageHero({ eyebrow, title, description, path, className, children }: PageHeroProps) {
+export function PageHero({ lang, eyebrow, title, description, path, className, children }: PageHeroProps) {
+  const t = copy[lang];
+  const siteText = getSiteText(lang);
   const breadcrumbData = path
     ? {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+          { "@type": "ListItem", position: 1, name: t.home, item: `${siteUrl}/` },
           { "@type": "ListItem", position: 2, name: eyebrow, item: `${siteUrl}${path}` },
         ],
       }
@@ -45,7 +60,7 @@ export function PageHero({ eyebrow, title, description, path, className, childre
         <AnimatedSection className="max-w-3xl">
           <div className="mb-6 flex flex-wrap items-center gap-3 text-xs font-semibold">
             <Link href="/" className="flex items-center gap-1.5 text-white/55 transition-colors hover:text-gold">
-              Home
+              {t.home}
               <ArrowRight size={13} aria-hidden="true" />
             </Link>
             <span className="text-gold">{eyebrow}</span>
@@ -65,11 +80,11 @@ export function PageHero({ eyebrow, title, description, path, className, childre
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white/80">
               <MapPin size={14} className="text-gold" aria-hidden="true" />
-              {siteConfig.coverage} Service
+              {siteText.coverage} {t.coverageSuffix}
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white/80">
               <Truck size={14} className="text-gold" aria-hidden="true" />
-              {siteConfig.fleetSize}
+              {siteText.fleetSize}
             </span>
           </div>
 

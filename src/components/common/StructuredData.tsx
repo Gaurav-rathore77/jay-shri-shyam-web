@@ -1,15 +1,23 @@
-import { detailServices, siteConfig } from "@/data/site";
+import { getSiteContent, getSiteText } from "@/data/localized";
+import { siteConfig } from "@/data/site";
+import type { Lang } from "@/lib/i18n";
 import { ogImage, siteUrl } from "@/lib/metadata";
 
-export function StructuredData() {
+export interface StructuredDataProps {
+  lang: Lang;
+}
+
+export function StructuredData({ lang }: StructuredDataProps) {
   const businessId = `${siteUrl}/#organization`;
+  const { detailServices } = getSiteContent(lang);
+  const siteText = getSiteText(lang);
 
   const data = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": businessId,
     name: siteConfig.name,
-    description: siteConfig.description,
+    description: siteText.description,
     url: `${siteUrl}/`,
     image: ogImage,
     logo: `${siteUrl}/icon.png`,

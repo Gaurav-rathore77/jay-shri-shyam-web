@@ -1,17 +1,46 @@
 import Image from "next/image";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { AnimatedSection } from "@/components/common/AnimatedSection";
-import { aboutCapabilities } from "@/data/site";
+import { getSiteContent } from "@/data/localized";
+import type { Lang } from "@/lib/i18n";
 import { iconMap, imageAlt } from "@/lib/utils";
 
-export function Capabilities() {
+const copy = {
+  en: {
+    eyebrow: "Transportation Capabilities",
+    titleLead: "What we",
+    titleAccent: "move and manage",
+    description:
+      "A practical mix of transport and support services, planned around what your business ships and where it needs to go.",
+  },
+  hi: {
+    eyebrow: "ट्रांसपोर्ट क्षमताएं",
+    titleLead: "हम क्या",
+    titleAccent: "भेजते और संभालते हैं",
+    description:
+      "ट्रांसपोर्ट और सहायता सेवाओं का व्यावहारिक मिश्रण, आपके व्यवसाय के सामान और उसकी मंज़िल के अनुसार तैयार।",
+  },
+} as const;
+
+export interface CapabilitiesProps {
+  lang: Lang;
+}
+
+export function Capabilities({ lang }: CapabilitiesProps) {
+  const t = copy[lang];
+  const { aboutCapabilities } = getSiteContent(lang);
+
   return (
     <section className="section-padding bg-mist">
       <div className="container mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeading
-          eyebrow="Transportation Capabilities"
-          title={<>What we <span className="text-orange-600">move and manage</span></>}
-          description="A practical mix of transport and support services, planned around what your business ships and where it needs to go."
+          eyebrow={t.eyebrow}
+          title={
+            <>
+              {t.titleLead} <span className="text-orange-600">{t.titleAccent}</span>
+            </>
+          }
+          description={t.description}
         />
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2">

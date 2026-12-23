@@ -1,10 +1,18 @@
-import { trustItems } from "@/data/site";
+import { getSiteContent } from "@/data/localized";
+import type { Lang } from "@/lib/i18n";
 import { AnimatedSection } from "@/components/common/AnimatedSection";
 import { cn, iconMap } from "@/lib/utils";
 
-export function TrustStrip() {
+export interface TrustStripProps {
+  lang: Lang;
+}
+
+export function TrustStrip({ lang }: TrustStripProps) {
+  const { trustItems } = getSiteContent(lang);
+  const label = lang === "hi" ? "कंपनी एक नज़र में" : "Company at a glance";
+
   return (
-    <section className="border-b border-navy/5 bg-white py-12 sm:py-14" aria-label="Company at a glance">
+    <section className="border-b border-navy/5 bg-white py-12 sm:py-14" aria-label={label}>
       <div className="container mx-auto grid grid-cols-2 gap-x-4 gap-y-8 px-5 sm:gap-x-6 sm:gap-y-10 sm:px-8 lg:grid-cols-4 lg:px-12">
         {trustItems.map((item, index) => {
           const Icon = iconMap[item.icon];

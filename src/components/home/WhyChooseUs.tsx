@@ -2,27 +2,59 @@ import { ArrowRight } from "lucide-react";
 import { AnimatedSection } from "@/components/common/AnimatedSection";
 import { PrimaryButton } from "@/components/common/PrimaryButton";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { whyChooseUs } from "@/data/site";
+import { getSiteContent } from "@/data/localized";
+import type { Lang } from "@/lib/i18n";
 import { iconMap } from "@/lib/utils";
 
-export function WhyChooseUs() {
+const copy = {
+  en: {
+    eyebrow: "Why Choose Us",
+    titleLead: "A transport partner built around",
+    titleAccent: "your business",
+    description:
+      "From the first conversation to the final delivery, our focus stays on clear planning, practical solutions and dependable service.",
+    paragraph:
+      "We combine wide coverage, a versatile fleet and organised operations so that moving goods feels straightforward — wherever they need to go.",
+    cta: "Discuss Your Requirement",
+  },
+  hi: {
+    eyebrow: "हमें क्यों चुनें",
+    titleLead: "एक ट्रांसपोर्ट पार्टनर, जो आपके",
+    titleAccent: "व्यवसाय के आसपास बना है",
+    description:
+      "पहली बातचीत से लेकर अंतिम डिलीवरी तक, हमारा ध्यान स्पष्ट योजना, व्यावहारिक समाधान और भरोसेमंद सेवा पर रहता है।",
+    paragraph:
+      "हम व्यापक कवरेज, बहुमुखी फ्लीट और व्यवस्थित संचालन को जोड़ते हैं, ताकि सामान भेजना आसान लगे — चाहे उसे कहीं भी पहुंचाना हो।",
+    cta: "अपनी आवश्यकता पर चर्चा करें",
+  },
+} as const;
+
+export interface WhyChooseUsProps {
+  lang: Lang;
+}
+
+export function WhyChooseUs({ lang }: WhyChooseUsProps) {
+  const t = copy[lang];
+  const { whyChooseUs } = getSiteContent(lang);
+
   return (
     <section className="section-padding bg-mist">
       <div className="container mx-auto grid gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16 lg:px-12">
         <AnimatedSection>
           <SectionHeading
             align="left"
-            eyebrow="Why Choose Us"
-            title={<>A transport partner built around <span className="text-orange-600">your business</span></>}
-            description="From the first conversation to the final delivery, our focus stays on clear planning, practical solutions and dependable service."
+            eyebrow={t.eyebrow}
+            title={
+              <>
+                {t.titleLead} <span className="text-orange-600">{t.titleAccent}</span>
+              </>
+            }
+            description={t.description}
           />
-          <p className="mt-6 text-base leading-relaxed text-slate-600">
-            We combine wide coverage, a versatile fleet and organised operations so that
-            moving goods feels straightforward — wherever they need to go.
-          </p>
+          <p className="mt-6 text-base leading-relaxed text-slate-600">{t.paragraph}</p>
           <div className="mt-8">
             <PrimaryButton href="/contact" icon={<ArrowRight size={18} aria-hidden="true" />}>
-              Discuss Your Requirement
+              {t.cta}
             </PrimaryButton>
           </div>
         </AnimatedSection>

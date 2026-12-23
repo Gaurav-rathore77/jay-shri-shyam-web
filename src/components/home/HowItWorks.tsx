@@ -1,15 +1,44 @@
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { AnimatedSection } from "@/components/common/AnimatedSection";
-import { processSteps } from "@/data/site";
+import { getSiteContent } from "@/data/localized";
+import type { Lang } from "@/lib/i18n";
 
-export function HowItWorks() {
+const copy = {
+  en: {
+    eyebrow: "How It Works",
+    titleLead: "A clear process from",
+    titleAccent: "start to finish",
+    description:
+      "Five simple steps that keep your transport plan transparent and easy to follow.",
+  },
+  hi: {
+    eyebrow: "कैसे काम करता है",
+    titleLead: "शुरुआत से अंत तक",
+    titleAccent: "एक स्पष्ट प्रक्रिया",
+    description:
+      "पांच आसान चरण, जो आपकी ट्रांसपोर्ट योजना को पारदर्शी और समझने में आसान रखते हैं।",
+  },
+} as const;
+
+export interface HowItWorksProps {
+  lang: Lang;
+}
+
+export function HowItWorks({ lang }: HowItWorksProps) {
+  const t = copy[lang];
+  const { processSteps } = getSiteContent(lang);
+
   return (
     <section className="section-padding bg-white">
       <div className="container mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeading
-          eyebrow="How It Works"
-          title={<>A clear process from <span className="text-orange-600">start to finish</span></>}
-          description="Five simple steps that keep your transport plan transparent and easy to follow."
+          eyebrow={t.eyebrow}
+          title={
+            <>
+              {t.titleLead} <span className="text-orange-600">{t.titleAccent}</span>
+            </>
+          }
+          description={t.description}
         />
 
         <div className="relative mt-16">

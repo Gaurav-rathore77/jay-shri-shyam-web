@@ -2,15 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { HomeService } from "@/data/site";
+import type { Lang } from "@/lib/i18n";
 import { iconMap, imageAlt } from "@/lib/utils";
 import { AnimatedSection } from "@/components/common/AnimatedSection";
 
 export interface HomeServiceCardProps {
   service: HomeService;
   index?: number;
+  lang?: Lang;
 }
 
-export function HomeServiceCard({ service, index = 0 }: HomeServiceCardProps) {
+export function HomeServiceCard({ service, index = 0, lang = "en" }: HomeServiceCardProps) {
   const Icon = iconMap[service.icon];
 
   return (
@@ -43,7 +45,7 @@ export function HomeServiceCard({ service, index = 0 }: HomeServiceCardProps) {
             href={`/services#${service.id}`}
             className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-orange-700 transition-colors hover:text-orange-800"
           >
-            View {service.title}
+            {lang === "hi" ? `${service.title} देखें` : `View ${service.title}`}
             <ArrowUpRight
               size={17}
               className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
